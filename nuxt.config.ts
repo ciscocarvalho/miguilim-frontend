@@ -1,0 +1,21 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
+  modules: ['@nuxt/a11y', '@nuxt/eslint', '@nuxt/hints', '@nuxt/icon/module', '@nuxt/image', '@nuxt/test-utils/module', '@nuxtjs/i18n', '@nuxtjs/seo'],
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  i18n: {
+    defaultLocale: 'pt-br',
+    locales: [
+      {
+        code: 'pt-br',
+        language: 'pt-BR',
+        name: 'Português (Brasil)',
+      },
+      {
+        code: 'en',
+        language: 'en',
+        name: 'English',
+      },
+    ],
+  },
+})

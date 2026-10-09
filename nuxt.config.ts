@@ -8,6 +8,13 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  pages: {
+    pattern: ['**/*.vue'],
+  },
+  ignore: [
+    'app/pages/**/_*',
+    'app/pages/**/_*/**',
+  ],
   css: ['~/assets/css/global-styles.css'],
   i18n: {
     defaultLocale: 'pt-br',

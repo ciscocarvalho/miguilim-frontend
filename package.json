@@ -24,8 +24,11 @@
     "@nuxt/test-utils": "^4.3.3",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/seo": "^5.3.16",
+    "@vueuse/core": "^15.0.0",
+    "@vueuse/nuxt": "^15.0.0",
     "eslint": "^10.12.0",
     "nuxt": "^4.6.0",
+    "tailwind-variants": "^3.3.1",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1"
   },

@@ -1,0 +1,6 @@
+export { default as Root } from './Root.vue'
+export { default as Trigger } from './Trigger.vue'
+export { default as Content } from './Content.vue'
+export { default as Item } from './Item.vue'
+export { default as Separator } from './Separator.vue'
+export { default as Header } from './Header.vue'

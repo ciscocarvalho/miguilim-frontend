@@ -5,6 +5,8 @@ import ScienceAreaGrid from "~/pages/_components/ScienceAreaGrid.vue";
 import SearchForm from "~/pages/_components/SearchForm.vue";
 
 const { t } = useI18n();
+
+useHead({ title: computed(() => t('home_title')) });
 </script>
 
 <template>

@@ -3,6 +3,10 @@
   "title": "Miguilim Configuration",
   "type": "object",
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path to the JSON Schema for this configuration."
+    },
     "backendUrl": {
       "type": "string",
       "format": "uri",

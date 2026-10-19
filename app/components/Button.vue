@@ -9,7 +9,7 @@ defineOptions({
 const props = withDefaults(
   defineProps<{
     as?: string | Component
-    variant?: 'default' | 'primary' | 'ghost'
+    variant?: 'default' | 'primary' | 'secondary' | 'ghost'
     size?: 'sm' | 'md'
     disabled?: boolean
     loading?: boolean
@@ -29,6 +29,7 @@ const variantResolver = tv({
     variant: {
       default: 'hover:bg-[#EEE]',
       primary: 'rounded-lg bg-[#071D41] text-white hover:bg-[#04132A]',
+      secondary: 'rounded-lg border border-[#E8E8E8] bg-white hover:bg-[#F8F8F8]',
       ghost: 'rounded-md border hover:bg-[#04132A] hover:text-white',
     },
 
@@ -58,6 +59,11 @@ const variantResolver = tv({
       variant: 'ghost',
       disabled: true,
       class: 'hover:bg-transparent hover:text-inherit',
+    },
+    {
+      variant: 'secondary',
+      disabled: true,
+      class: 'hover:bg-white',
     },
   ],
 

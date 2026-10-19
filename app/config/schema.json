@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Miguilim Configuration",
+  "type": "object",
+  "properties": {
+    "backendUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Base URL of the DSpace backend. Example: http://localhost:8080/server"
+    }
+  },
+  "required": ["backendUrl"],
+  "additionalProperties": false
+}

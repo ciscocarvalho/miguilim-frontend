@@ -1,15 +1,5 @@
 import type { RouteLocationRaw } from 'vue-router'
 
-export type MockAppState = {
-  authStatus: {
-    authenticated: boolean;
-  };
-  user: {
-    email: string;
-    isAdministrator: boolean;
-  } | undefined;
-}
-
 export type NavItem =
   | {
       type: 'menu';

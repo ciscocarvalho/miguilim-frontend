@@ -18,7 +18,7 @@ function getLocaleName(code: string): string {
     <DropdownTrigger v-slot="{ triggerProps, open }">
       <Button
         v-bind="triggerProps"
-        class="flex items-center justify-center gap-1"
+        class="flex h-full items-center justify-center gap-1"
         :class="
           open
             ? 'bg-[#04132A] text-white hover:bg-[#04132A]'
@@ -28,16 +28,15 @@ function getLocaleName(code: string): string {
       >
         <Icon
           name="heroicons:globe-alt-solid"
-          size="24px"
           class="size-6 shrink-0 pointer-events-none"
         />
+
         <Icon
           :name="
             open
               ? 'heroicons:chevron-up-solid'
               : 'heroicons:chevron-down-solid'
           "
-          size="16px"
           class="size-4 shrink-0 pointer-events-none"
         />
       </Button>

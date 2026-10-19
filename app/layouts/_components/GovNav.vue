@@ -30,7 +30,7 @@ const listItems = computed(() => [
 </script>
 
 <template>
-  <nav class="flex w-full items-center justify-center bg-[#04132A]">
+  <nav class="flex w-full items-center justify-center bg-[#071D41]">
     <div
       class="mx-0 my-auto flex h-10 w-full max-w-(--breakpoint-xl) items-center justify-between gap-[10px] px-5 text-white"
     >

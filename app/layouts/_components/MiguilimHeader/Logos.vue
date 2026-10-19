@@ -2,8 +2,8 @@
 import ibictLogo from '~/assets/images/ibict-logo.png';
 import miguilimLogo from '~/assets/images/miguilim-logo.png';
 
-const { t } = useI18n();
 const localePath = useLocalePath();
+const { t } = useI18n();
 </script>
 
 <template>

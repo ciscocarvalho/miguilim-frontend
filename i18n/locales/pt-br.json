@@ -66,9 +66,12 @@
   "search_placeholder": "Buscar no Miguilim",
   "advanced_search": "Busca avançada",
   "search": "Buscar",
-  "open_science_seal": "Selo de ciência aberta",
-  "diamond_seal": "Selo diamante",
-  "abec_seal": "Selo ABEC",
+  "open_science_seal_alt": "Selo de práticas de ciência aberta",
+  "diamond_seal_alt": "Selo de revista diamante",
+  "abec_seal_alt": "Selo de revista associada à ABEC",
+  "open_science_seal": "Práticas de ciência aberta",
+  "diamond_seal": "Revista diamante",
+  "abec_seal": "Revista associada à ABEC",
 
   "previous_slide": "Slide anterior",
   "next_slide": "Próximo slide",
@@ -107,18 +110,7 @@
     }
   ],
 
-  "updated_at": [
-    {
-      "declarations": [
-        "input date",
-        "local formattedDate = date: datetime day=2-digit month=2-digit year=numeric timeZone=America/Fortaleza",
-        "local formattedTime = date: datetime hour=2-digit minute=2-digit second=2-digit hour12=false timeZone=America/Fortaleza"
-      ],
-      "match": {
-        "date=*": "{formattedDate} às {formattedTime}"
-      }
-    }
-  ],
+  "updated_at": "{date} às {time}",
 
   "login_to_miguilim": "Entrar no Miguilim",
   "new_user_register": "Usuário novo? Clique aqui para se registrar",

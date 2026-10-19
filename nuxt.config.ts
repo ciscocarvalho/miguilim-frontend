@@ -2,6 +2,13 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  typescript: {
+    tsConfig: {
+      vueCompilerOptions: {
+        checkUnknownComponents: true,
+      },
+    },
+  },
   modules: [
     '@nuxt/a11y',
     '@nuxt/eslint',
@@ -15,9 +22,6 @@ export default defineNuxtConfig({
   ],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
-  // components: {
-  ignore: ['**/_*.vue', '**/_*/**'],
-  // },
   site: {
     name: 'Miguilim',
   },
@@ -25,7 +29,11 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   pages: {
-    pattern: ['**/*.vue'],
+    pattern: [
+      '**/*.vue',
+      '!**/_*/**',
+      '!**/_*.vue'
+    ],
   },
   css: ['~/assets/css/global-styles.css'],
   i18n: {

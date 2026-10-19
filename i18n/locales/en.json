@@ -66,9 +66,12 @@
   "search_placeholder": "Search Miguilim",
   "advanced_search": "Advanced search",
   "search": "Search",
-  "open_science_seal": "Open science seal",
-  "diamond_seal": "Diamond seal",
-  "abec_seal": "ABEC seal",
+  "open_science_seal_alt": "Open science practices seal",
+  "diamond_seal_alt": "Diamond journal seal",
+  "abec_seal_alt": "Seal of an ABEC-affiliated journal",
+  "open_science_seal": "Open science practices",
+  "diamond_seal": "Diamond journal",
+  "abec_seal": "Journal affiliated with ABEC",
 
   "previous_slide": "Previous slide",
   "next_slide": "Next slide",
@@ -107,18 +110,7 @@
     }
   ],
 
-  "updated_at": [
-    {
-      "declarations": [
-        "input date",
-        "local formattedDate = date: datetime day=2-digit month=2-digit year=numeric timeZone=America/Fortaleza",
-        "local formattedTime = date: datetime hour=2-digit minute=2-digit second=2-digit hour12=false timeZone=America/Fortaleza"
-      ],
-      "match": {
-        "date=*": "{formattedDate} at {formattedTime}"
-      }
-    }
-  ],
+  "updated_at": "{date} at {time}",
 
   "login_to_miguilim": "Log in to Miguilim",
   "new_user_register": "New user? Click here to register",

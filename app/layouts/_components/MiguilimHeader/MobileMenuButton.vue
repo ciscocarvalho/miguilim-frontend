@@ -24,7 +24,6 @@ const { t } = useI18n();
             ? 'heroicons:x-mark-solid'
             : 'heroicons:bars-3-solid'
         "
-        size="24px"
         class="size-6 shrink-0 pointer-events-none"
       />
     </Button>

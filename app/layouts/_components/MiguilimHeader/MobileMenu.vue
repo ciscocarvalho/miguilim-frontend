@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { navItems } from '~/layouts/_components/MiguilimHeader/nav-items';
-import type { MockAppState } from '~/layouts/_components/MiguilimHeader/types';
 import type { Locale } from '#i18n';
 import { resolveComponent } from 'vue';
+import { getAppContext } from '~/services/app-context';
 
 defineProps<{
   open: boolean;
@@ -18,12 +18,7 @@ const localePath = useLocalePath();
 const localeOptions = computed(() =>
   locales.value.map(({ code, name }) => ({ code, name }))
 )
-const appState = reactive<MockAppState>({
-  authStatus: {
-    authenticated: false,
-  },
-  user: undefined,
-});
+const appContext = await getAppContext();
 function getLocaleName(code: string): string {
   return locales.value.find(item => item.code === code)?.name ?? code
 }
@@ -106,11 +101,7 @@ async function changeLocale(code: Locale) {
     </Accordion>
 
     <template
-      v-if="
-        localeOptions.length > 1 ||
-        appState.user !== undefined ||
-        !appState.authStatus.authenticated
-      "
+      v-if="localeOptions.length > 1 || appContext.currentUser !== undefined"
     >
       <li class="my-2 border-t border-[#F2F2F2]" />
 
@@ -124,7 +115,6 @@ async function changeLocale(code: Locale) {
             <template #icon>
               <Icon
                 name="heroicons:globe-alt-solid"
-                size="24px"
                 class="size-6 shrink-0 pointer-events-none"
               />
             </template>
@@ -162,18 +152,13 @@ async function changeLocale(code: Locale) {
             <template #icon>
               <Icon
                 name="heroicons:user-solid"
-                size="24px"
                 class="size-6 shrink-0 pointer-events-none"
               />
             </template>
 
             <template #trigger>
               <span class="max-w-full truncate">
-                {{
-                  appState.authStatus.authenticated
-                    ? appState.user?.email
-                    : t('login')
-                }}
+                {{ appContext.currentUser?.email ?? t('login') }}
               </span>
             </template>
 
@@ -203,7 +188,7 @@ async function changeLocale(code: Locale) {
                       'w-full truncate px-5 py-2.5 text-nowrap',
                     ]"
                   >
-                    {{ t('subscribe') }}
+                    {{ t('email_updates') }}
                   </Button>
                 </DropdownItem>
               </li>
@@ -224,7 +209,7 @@ async function changeLocale(code: Locale) {
               </li>
 
               <li
-                v-if="appState.user !== undefined"
+                v-if="appContext.currentUser !== undefined"
                 role="separator"
               >
                 <DropdownSeparator v-slot="{ separatorClass }">
@@ -232,12 +217,7 @@ async function changeLocale(code: Locale) {
                 </DropdownSeparator>
               </li>
 
-              <li
-                v-if="
-                  appState.user !== undefined &&
-                  appState.user.isAdministrator
-                "
-              >
+              <li v-if="appContext.currentUser?.isAdministrator ?? false">
                 <DropdownItem v-slot="{ itemClass }">
                   <Button
                     :as="NuxtLink"
@@ -252,7 +232,7 @@ async function changeLocale(code: Locale) {
                 </DropdownItem>
               </li>
 
-              <li v-if="appState.user !== undefined">
+              <li v-if="appContext.currentUser !== undefined">
                 <DropdownItem v-slot="{ itemClass }">
                   <Button
                     :as="NuxtLink"
@@ -265,7 +245,6 @@ async function changeLocale(code: Locale) {
                     <div class="flex items-center gap-1">
                       <Icon
                         name="heroicons:arrow-left-start-on-rectangle-solid"
-                        size="24px"
                         class="size-6 shrink-0 pointer-events-none"
                       />
                       {{ t('logout') }}

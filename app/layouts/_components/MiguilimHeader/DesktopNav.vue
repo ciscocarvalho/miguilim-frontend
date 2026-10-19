@@ -17,7 +17,6 @@ const { t } = useI18n();
         <span>
           <Icon
             name="heroicons:home-solid"
-            size="24px"
             class="size-6 pointer-events-none"
           />
           <span class="hidden">{{ t('home_page') }}</span>
@@ -48,7 +47,6 @@ const { t } = useI18n();
                     ? 'heroicons:chevron-up-solid'
                     : 'heroicons:chevron-down-solid'
                 "
-                size="16px"
                 class="size-4 shrink-0 pointer-events-none"
               />
             </Button>

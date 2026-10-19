@@ -1,14 +1,9 @@
 <script setup lang="ts">
 import { resolveComponent } from 'vue';
-import type { MockAppState } from '~/layouts/_components/MiguilimHeader/types';
+import { getAppContext } from '~/services/app-context';
 
 const NuxtLink = resolveComponent('NuxtLink');
-const appState = reactive<MockAppState>({
-  authStatus: {
-    authenticated: false,
-  },
-  user: undefined,
-});
+const appContext = await getAppContext();
 const { t } = useI18n();
 const localePath = useLocalePath();
 </script>
@@ -27,16 +22,11 @@ const localePath = useLocalePath();
       >
         <Icon
           name="heroicons:user-solid"
-          size="16px"
           class="size-4 shrink-0 pointer-events-none"
         />
 
         <span class="max-w-32 truncate">
-          {{
-            appState.authStatus.authenticated
-              ? appState.user?.email
-              : t('login')
-          }}
+          {{appContext.currentUser?.email ?? t('login')}}
         </span>
 
         <Icon
@@ -45,7 +35,6 @@ const localePath = useLocalePath();
               ? 'heroicons:chevron-up-solid'
               : 'heroicons:chevron-down-solid'
           "
-          size="16px"
           class="size-4 shrink-0 pointer-events-none"
         />
       </Button>
@@ -110,7 +99,7 @@ const localePath = useLocalePath();
         </li>
 
         <li
-          v-if="appState.user !== undefined"
+          v-if="appContext.currentUser !== undefined"
           role="separator"
         >
           <DropdownSeparator v-slot="{ separatorClass }">
@@ -120,8 +109,8 @@ const localePath = useLocalePath();
 
         <li
           v-if="
-            appState.user !== undefined &&
-            appState.user.isAdministrator
+            appContext.currentUser !== undefined &&
+            appContext.currentUser.isAdministrator
           "
         >
           <DropdownItem v-slot="{ itemClass }">
@@ -139,7 +128,7 @@ const localePath = useLocalePath();
           </DropdownItem>
         </li>
 
-        <li v-if="appState.user !== undefined">
+        <li v-if="appContext.currentUser !== undefined">
           <DropdownItem v-slot="{ itemClass }">
             <Button
               :as="NuxtLink"
@@ -153,7 +142,6 @@ const localePath = useLocalePath();
               <div class="flex items-center gap-1">
                 <Icon
                   name="heroicons:arrow-left-start-on-rectangle-solid"
-                  size="24px"
                   class="size-6 shrink-0 pointer-events-none"
                 />
                 {{ t('logout') }}

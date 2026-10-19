@@ -86,7 +86,6 @@ function toggle() {
             ? 'heroicons:chevron-up-solid'
             : 'heroicons:chevron-down-solid'
         "
-        size="16px"
         class="size-4 shrink-0 pointer-events-none"
       />
     </Button>

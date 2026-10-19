@@ -12,7 +12,10 @@
         return title;
       }
     },
-    script: [{ src: "https://vlibras.gov.br/app/vlibras-plugin.js" }],
+    script: [{
+      src: "https://vlibras.gov.br/app/vlibras-plugin.js",
+      defer: true,
+    }],
   })
 </script>
 

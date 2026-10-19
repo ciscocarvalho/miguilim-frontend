@@ -1,7 +1,31 @@
 import tailwindcss from "@tailwindcss/vite";
+import { readAppConfig } from "./app/config";
+import { resolve } from "node:path";
+
+const config = await readAppConfig();
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  hooks: {
+    'pages:extend'(pages) {
+      if (process.env.NODE_ENV === 'development' && config.showTodoPage) {
+        return;
+      }
+
+      const todoPagePath = resolve(
+        process.cwd(),
+        'app/pages/[...todo].vue',
+      ).replaceAll('\\', '/');
+
+      const index = pages.findIndex(({ file }) =>
+        file?.replaceAll('\\', '/') === todoPagePath
+      );
+
+      if (index !== -1) {
+        pages.splice(index, 1);
+      }
+    },
+  },
   typescript: {
     tsConfig: {
       vueCompilerOptions: {

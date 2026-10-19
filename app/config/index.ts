@@ -2,6 +2,12 @@ import { z } from 'zod';
 
 export const appConfigSchema = z.strictObject({
   backendUrl: z.url().describe('Base URL of the DSpace backend.'),
+  showTodoPage: z
+    .boolean()
+    .describe(
+      'Show a placeholder for unimplemented routes. Useful for suppressing router warnings. Only applicable in development. Changes require restarting the Nuxt server.',
+    )
+    .default(false),
 });
 
 export type AppConfig = z.infer<typeof appConfigSchema>
@@ -10,7 +16,18 @@ const APP_CONFIG_CACHE_KEY = 'appConfigPromise';
 
 let clientCache: AppConfig | undefined;
 
-async function readAppConfig(): Promise<AppConfig> {
+/**
+ * Reads and validates the environment-specific configuration file.
+ *
+ * Use this function when configuration is needed outside the application
+ * request lifecycle, such as in `nuxt.config.ts`.
+ *
+ * For application runtime code, use `getAppConfig()` instead.
+ *
+ * @throws If the environment is unsupported, the file cannot be read, the JSON
+ * is invalid, or the configuration fails validation.
+ */
+export async function readAppConfig(): Promise<AppConfig> {
   const { readFile } = await import('node:fs/promises');
   const { resolve } = await import('node:path');
 

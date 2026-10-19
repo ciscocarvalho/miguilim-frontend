@@ -7,6 +7,11 @@
       "type": "string",
       "format": "uri",
       "description": "Base URL of the DSpace backend. Example: http://localhost:8080/server"
+    },
+    "showTodoPage": {
+      "type": "boolean",
+      "default": false,
+      "description": "Show a placeholder for unimplemented routes. Useful for suppressing router warnings. Only applicable in development. Changes require restarting the Nuxt server."
     }
   },
   "required": ["backendUrl"],

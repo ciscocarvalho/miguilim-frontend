@@ -47,7 +47,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   site: {
-    name: 'Miguilim',
+    name: config.siteName,
   },
   vite: {
     plugins: [tailwindcss()],

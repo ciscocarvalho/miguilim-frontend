@@ -12,6 +12,10 @@
       "format": "uri",
       "description": "Base URL of the DSpace backend. Example: http://localhost:8080/server"
     },
+    "siteName": {
+      "type": "string",
+      "description": "Website name used in SEO metadata."
+    },
     "showTodoPage": {
       "type": "boolean",
       "default": false,

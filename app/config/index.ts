@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 export const appConfigSchema = z.strictObject({
   backendUrl: z.url().describe('Base URL of the DSpace backend.'),
+  siteName: z.string().describe('Website name used in SEO metadata.').default('Miguilim'),
   showTodoPage: z
     .boolean()
     .describe(

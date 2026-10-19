@@ -36,7 +36,6 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/a11y',
     '@nuxt/eslint',
-    '@nuxt/hints',
     '@nuxt/icon/module',
     '@nuxt/image',
     '@nuxt/test-utils/module',

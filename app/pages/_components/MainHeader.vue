@@ -233,7 +233,10 @@ let itemGroups = computed(() => (
         />
       </h1>
       <h2 class="text-[36px] font-thin text-[#04132A]">
-        <i18n-t keypath="electronic_scientific_journals_directory">
+        <i18n-t
+          keypath="electronic_scientific_journals_directory"
+          scope="global"
+        >
           <template #br>
             <br />
           </template>

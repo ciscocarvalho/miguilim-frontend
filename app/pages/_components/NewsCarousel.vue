@@ -12,7 +12,9 @@ import { vTitleOnOverflow } from "~/directives/title-on-overflow";
 const appContext = await getAppContext();
 const localePath = useLocalePath();
 const { t, d } = useI18n();
-const [DefineSealWithTooltip, ReuseSealWithTooltip] = createReusableTemplate();
+const [DefineSealWithTooltip, ReuseSealWithTooltip] = createReusableTemplate({
+  inheritAttrs: false,
+});
 const journalsId = appContext.notable.collections.journals.uuid;
 const data = await getObjects({
   dsoType: "item",

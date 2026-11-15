@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getAppContext } from "~/services/app-context";
-import { getFacet } from "~/services/dspace-api/discover/facets";
+import { getFacet } from "~~/shared/services/dspace-api/discover/facets";
 import { useLocalePath } from "#imports";
 import { cn } from "tailwind-variants";
 
@@ -15,7 +15,7 @@ let facetValues: Awaited<ReturnType<typeof getFacet>>;
 
 facetValues = await getFacet("situation", {
   scope: appContext.notable.collections.journals.id,
-});
+}, useRequestEvent() ?? null);
 
 let activeJournalsCount = facetValues.find(({ label }) => {
   return label === "Vigente";

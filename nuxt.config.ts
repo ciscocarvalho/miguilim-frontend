@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { readAppConfig } from "./app/config";
+import { readAppConfig } from "./shared/config";
 import { resolve } from "node:path";
 
 const config = await readAppConfig();

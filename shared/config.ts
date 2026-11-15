@@ -1,3 +1,4 @@
+import type { H3Event } from 'h3';
 import { z } from 'zod';
 
 export const appConfigSchema = z.strictObject({
@@ -38,7 +39,7 @@ export async function readAppConfig(): Promise<AppConfig> {
     throw new Error(`Unsupported configuration environment: ${environment}`);
   }
 
-  const path = resolve(process.cwd(), 'app', 'config', `${environment}.json`);
+  const path = resolve(process.cwd(), 'config', `${environment}.json`);
 
   const contents = await readFile(path, 'utf8');
   const parsed: unknown = JSON.parse(contents);
@@ -53,10 +54,8 @@ export async function readAppConfig(): Promise<AppConfig> {
   return appConfigSchema.parse(config);
 }
 
-async function getAppConfigInServer(): Promise<AppConfig> {
-  const event = useRequestEvent();
-
-  if (!event) {
+async function getAppConfigInServer(event: H3Event | null): Promise<AppConfig> {
+  if (event === null) {
     throw new Error('Cannot get app config without an active server request');
   }
 
@@ -92,9 +91,9 @@ async function getAppConfigInClient() {
  * configuration file. In the browser, returns the configuration received
  * from the server.
  */
-export async function getAppConfig(): Promise<AppConfig> {
+export async function getAppConfig(event: H3Event | null): Promise<AppConfig> {
   return import.meta.server
-    ? await getAppConfigInServer()
+    ? await getAppConfigInServer(event)
     : await getAppConfigInClient();
 }
 

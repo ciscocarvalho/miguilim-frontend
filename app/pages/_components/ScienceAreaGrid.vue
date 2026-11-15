@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { getAppContext } from "~/services/app-context";
-import { getFacet } from "~/services/dspace-api/discover/facets";
+import { getFacet } from "~~/shared/services/dspace-api/discover/facets";
 import { createReusableTemplate } from "@vueuse/core";
 
 const appContext = await getAppContext();
@@ -17,7 +17,9 @@ const [DefineBiologicalSciences, ReuseBiologicalSciences] = createReusableTempla
 const [DefineAgriculturalSciences, ReuseAgriculturalSciences] = createReusableTemplate();
 
 const journalsId = appContext.notable.collections.journals.id;
-const facet = await getFacet("cnpq", { scope: journalsId });
+const { data: facet } = useAsyncData(
+  () => getFacet("cnpq", { scope: journalsId }, useRequestEvent() ?? null)
+);
 
 let scienceAreas = computed(() => [
     {
@@ -69,7 +71,7 @@ let scienceAreas = computed(() => [
     .toSorted()
     .toReversed()
     .map((v) => {
-      return { ...v, count: facet.find((f) => f.label === v.facetLabel)?.count };
+      return { ...v, count: facet.value?.find((f) => f.label === v.facetLabel)?.count };
     })
 );
 </script>

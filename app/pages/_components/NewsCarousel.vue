@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getObjects } from "~/services/dspace-api/discover/search/objects";
+import { getObjects } from "~~/shared/services/dspace-api/discover/search/objects";
 import AbecSeal from "~/assets/images/abec-seal.svg";
 import DiamondSeal from "~/assets/images/diamond-seal.svg";
 import OpenScienceSeal from "~/assets/images/open-science-seal.svg";
@@ -16,13 +16,13 @@ const [DefineSealWithTooltip, ReuseSealWithTooltip] = createReusableTemplate({
   inheritAttrs: false,
 });
 const journalsId = appContext.notable.collections.journals.uuid;
-const data = await getObjects({
+const { data } = await useAsyncData(() => getObjects(useRequestEvent() ?? null, {
   dsoType: "item",
   scope: journalsId,
   sort: "lastModified,DESC",
-});
-const objects = data._embedded.searchResult._embedded.objects;
-const indexableObjects = objects.map(({ _embedded }) => _embedded.indexableObject);
+}));
+const objects = data.value?._embedded.searchResult._embedded.objects;
+const indexableObjects = objects?.map(({ _embedded }) => _embedded.indexableObject);
 
 const items = reactive<{
   title: string;
@@ -31,25 +31,27 @@ const items = reactive<{
   handle: string;
   seals: { src: string; alt: string; tooltipText: string }[];
 }[]>(
-  indexableObjects.map(({ name, metadata, lastModified, handle }) => {
-    return {
-      title: name,
-      institution: metadata["dc.publisher.name"]?.[0]?.value ?? '',
-      updatedAt: t('updated_at', { date: d(lastModified, 'date'), time: d(lastModified, 'time') }),
-      handle,
-      seals: [
-        "dc.identifier.abecbrasil" in metadata
-          ? { src: AbecSeal, alt: t('abec_seal_alt'), tooltipText: t("abec_seal") }
-          : undefined,
-        "dc.identifier.openscienceseal" in metadata
-          ? { src: OpenScienceSeal, alt: t('open_science_seal_alt'), tooltipText: t("open_science_seal") }
-          : undefined,
-        "dc.identifier.diamondjournalseal" in metadata
-          ? { src: DiamondSeal, alt: t('diamond_seal_alt'), tooltipText: t("diamond_seal") }
-          : undefined,
-      ].filter((v) => v !== undefined),
-    }
-  })
+  indexableObjects === undefined
+    ? []
+    : indexableObjects.map(({ name, metadata, lastModified, handle }) => {
+        return {
+          title: name,
+          institution: metadata["dc.publisher.name"]?.[0]?.value ?? '',
+          updatedAt: t('updated_at', { date: d(lastModified, 'date'), time: d(lastModified, 'time') }),
+          handle,
+          seals: [
+            "dc.identifier.abecbrasil" in metadata
+              ? { src: AbecSeal, alt: t('abec_seal_alt'), tooltipText: t("abec_seal") }
+              : undefined,
+            "dc.identifier.openscienceseal" in metadata
+              ? { src: OpenScienceSeal, alt: t('open_science_seal_alt'), tooltipText: t("open_science_seal") }
+              : undefined,
+            "dc.identifier.diamondjournalseal" in metadata
+              ? { src: DiamondSeal, alt: t('diamond_seal_alt'), tooltipText: t("diamond_seal") }
+              : undefined,
+          ].filter((v) => v !== undefined),
+        }
+      })
 );
 
 const autoplay = Autoplay({ delay: 10000 });

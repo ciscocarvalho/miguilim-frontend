@@ -1,4 +1,4 @@
-import type { DSpaceItem, DSpaceLink, DSpacePagination, DSpaceSearchPage } from "~/services/dspace-api/shared.types";
+import type { DSpaceItem, DSpaceLink, DSpacePagination, DSpaceSearchPage } from "~~/shared/services/dspace-api/shared.types";
 
 export type DSpaceFacet = {
   label: string;

@@ -1,8 +1,8 @@
-import { getAuthStatus } from "~/services/dspace-api/authn";
-import type { DSpaceAuthStatus } from "~/services/dspace-api/authn.types";
-import { getCollections } from "~/services/dspace-api/collections";
-import type { DSpaceCollection } from "~/services/dspace-api/collections.types";
-import { getGroups } from "~/services/dspace-api/eperson/epersons/groups";
+import { getAuthStatus } from "~~/shared/services/dspace-api/authn";
+import type { DSpaceAuthStatus } from "~~/shared/services/dspace-api/authn.types";
+import { getCollections } from "~~/shared/services/dspace-api/collections";
+import type { DSpaceCollection } from "~~/shared/services/dspace-api/collections.types";
+import { getGroups } from "~~/shared/services/dspace-api/eperson/epersons/groups";
 
 let clientCache: AppContext | undefined;
 
@@ -32,7 +32,9 @@ async function fetchAppContext(): Promise<AppContext> {
     throw new Error("Cannot fetch app context without an active server request");
   }
 
-  const [authStatus, collections] = await Promise.all([getAuthStatus(event), getCollections()]);
+  const [authStatus, collections] = await Promise.all(
+    [getAuthStatus(event), getCollections(event)],
+  );
 
   const journals = collections.find((coll) => {
     return coll.id === "71ae83b9-c04a-465e-9631-61ee0cf653d4";
@@ -51,8 +53,14 @@ async function fetchAppContext(): Promise<AppContext> {
   let isAdministrator = false;
 
   if (eperson?.uuid !== undefined) {
-    const groups = await getGroups(eperson?.uuid, event);
-    isAdministrator = groups.some((group) => group.name === "Administrator");
+    let groups;
+    try {
+      groups = await getGroups(eperson.uuid, event);
+      isAdministrator = groups.some((group) => group.name === "Administrator");
+    } catch (error) {
+      console.error(error);
+      isAdministrator = false;
+    }
   }
 
   return {

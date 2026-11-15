@@ -1,4 +1,4 @@
-import type { DSpaceMetadataValue, DSpaceLink } from "~/services/dspace-api/shared.types";
+import type { DSpaceMetadataValue, DSpaceLink } from "~~/shared/services/dspace-api/shared.types";
 
 export type DSpaceCollection = {
 	id: string;

@@ -1,26 +1,52 @@
-import { deleteCookie, getCookie, setCookie } from "h3";
+import { createError, deleteCookie, getCookie, setCookie } from "h3";
 import type { H3Event } from "h3";
-import { getAppConfig } from "~/config";
-import type { DSpaceAuthStatus } from "~/services/dspace-api/authn.types";
+import { getAppConfig } from "~~/shared/config";
+import { ACCESS_TOKEN_COOKIE } from "~~/shared/constants";
+import type { DSpaceAuthStatus } from "~~/shared/services/dspace-api/authn.types";
 
-const ACCESS_TOKEN_COOKIE = "dspace-access-token";
-
-async function getCsrfToken(): Promise<string> {
-  const { backendUrl } = await getAppConfig();
+async function getCsrfToken(event: H3Event | null): Promise<string> {
+  const { backendUrl } = await getAppConfig(event);
   const response = await fetch(`${backendUrl}/api/security/csrf`);
 
   const csrfToken = response.headers.get("DSPACE-XSRF-TOKEN");
 
-  if (!response.ok || csrfToken === null) {
-    throw new Error(`Failed to get CSRF token: ${response.status}`);
+  if (!response.ok) {
+    throw createError({
+      statusCode: response.status,
+      statusMessage: `Failed to get CSRF token: ${response.status}`,
+    });
+  }
+
+  if (csrfToken === null) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: "DSpace did not return a CSRF token",
+    });
   }
 
   return csrfToken;
 }
 
-export async function login(event: H3Event, user: string, password: string): Promise<void> {
-  const { backendUrl } = await getAppConfig();
-  const csrfToken = await getCsrfToken();
+type LoginOpts = {
+  event: H3Event | null;
+  user: string;
+  password: string;
+};
+
+export async function login({ event, user, password }: LoginOpts): Promise<void> {
+  if (event === null) {
+    if (import.meta.nitro === true) {
+      throw new Error('login() requires an H3Event when running in Nitro');
+    }
+
+    return await $fetch("/api/authn/login", {
+      method: 'POST',
+      body: { user, password },
+    });
+  }
+
+  const { backendUrl } = await getAppConfig(event);
+  const csrfToken = await getCsrfToken(event);
 
   const response = await fetch(`${backendUrl}/api/authn/login`, {
     method: "POST",
@@ -33,13 +59,19 @@ export async function login(event: H3Event, user: string, password: string): Pro
   });
 
   if (!response.ok) {
-    throw new Error(`Login failed: ${response.status}`);
+    throw createError({
+      statusCode: response.status,
+      statusMessage: `Login failed: ${response.status}`,
+    });
   }
 
   const authorization = response.headers.get("Authorization");
 
   if (!authorization?.startsWith("Bearer ")) {
-    throw new Error("Login succeeded but no JWT was returned");
+    throw createError({
+      statusCode: 502,
+      statusMessage: "Login succeeded but no JWT was returned",
+    });
   }
 
   const accessToken = authorization.substring("Bearer ".length);
@@ -48,7 +80,6 @@ export async function login(event: H3Event, user: string, password: string): Pro
     path: "/",
     httpOnly: true,
     sameSite: "lax",
-    // TODO: verify this
     secure: !import.meta.dev,
   });
 }
@@ -57,11 +88,23 @@ export async function refreshAuthentication(event: H3Event): Promise<void> {
   const accessToken = getCookie(event, ACCESS_TOKEN_COOKIE);
 
   if (accessToken === undefined) {
-    throw new Error("Cannot refresh authentication without a JWT");
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Cannot refresh authentication without a JWT",
+    });
   }
 
-  const { backendUrl } = await getAppConfig();
-  const csrfToken = await getCsrfToken();
+  const authStatus = await getAuthStatus(event);
+
+  if (!authStatus.authenticated) {
+    throw createError({
+      statusCode: 401,
+      statusMessage: "Access token is invalid or expired",
+    });
+  }
+
+  const { backendUrl } = await getAppConfig(event);
+  const csrfToken = await getCsrfToken(event);
 
   const response = await fetch(`${backendUrl}/api/authn/login`, {
     method: "POST",
@@ -73,15 +116,19 @@ export async function refreshAuthentication(event: H3Event): Promise<void> {
   });
 
   if (!response.ok) {
-    deleteCookie(event, ACCESS_TOKEN_COOKIE, { path: "/" });
-    throw new Error(`Authentication refresh failed: ${response.status}`);
+    throw createError({
+      statusCode: response.status,
+      statusMessage: `Authentication refresh failed: ${response.status}`,
+    });
   }
 
   const authorization = response.headers.get("Authorization");
 
   if (!authorization?.startsWith("Bearer ")) {
-    deleteCookie(event, ACCESS_TOKEN_COOKIE, { path: "/" });
-    throw new Error("Authentication refresh succeeded but no JWT was returned");
+    throw createError({
+      statusCode: 502,
+      statusMessage: "Authentication refresh succeeded but no JWT was returned",
+    });
   }
 
   const newAccessToken = authorization.substring("Bearer ".length);
@@ -101,8 +148,8 @@ export async function logout(event: H3Event): Promise<void> {
     return;
   }
 
-  const { backendUrl } = await getAppConfig();
-  const csrfToken = await getCsrfToken();
+  const { backendUrl } = await getAppConfig(event);
+  const csrfToken = await getCsrfToken(event);
 
   const response = await fetch(`${backendUrl}/api/authn/logout`, {
     method: "POST",
@@ -116,13 +163,16 @@ export async function logout(event: H3Event): Promise<void> {
   deleteCookie(event, ACCESS_TOKEN_COOKIE, { path: "/" });
 
   if (!response.ok) {
-    throw new Error(`Logout failed: ${response.status}`);
+    throw createError({
+      statusCode: response.status,
+      statusMessage: `Logout failed: ${response.status}`
+    });
   }
 }
 
 export async function getAuthStatus(event: H3Event): Promise<DSpaceAuthStatus> {
   const accessToken = getCookie(event, ACCESS_TOKEN_COOKIE);
-  const { backendUrl } = await getAppConfig();
+  const { backendUrl } = await getAppConfig(event);
 
   const headers: HeadersInit = {};
 
@@ -140,7 +190,10 @@ export async function getAuthStatus(event: H3Event): Promise<DSpaceAuthStatus> {
   );
 
   if (!response.ok) {
-    throw new Error(`Failed to get authentication status: ${response.status}`);
+    throw createError({
+      statusCode: response.status,
+      statusMessage: `Failed to get authentication status: ${response.status}`
+    });
   }
 
   return (await response.json()) as DSpaceAuthStatus;

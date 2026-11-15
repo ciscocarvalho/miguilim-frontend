@@ -2,7 +2,7 @@ import {
   getAppConfig,
   _setClientAppConfigCache,
   type AppConfig,
-} from '~/config';
+} from '~~/shared/config';
 
 /**
  * Initialize the configuration for both server-side and client-side code.
@@ -23,7 +23,7 @@ import {
 export default defineNuxtPlugin({
   name: 'app-config',
   async setup() {
-    const serverConfig = import.meta.server ? await getAppConfig() : undefined;
+    const serverConfig = import.meta.server ? await getAppConfig(useRequestEvent()!) : undefined;
 
     useHydration<'app-config', AppConfig>(
       'app-config',

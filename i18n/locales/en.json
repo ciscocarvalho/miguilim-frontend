@@ -556,5 +556,28 @@
   "simple_search_filters_query_label": "Search query",
   "simple_search_filters_field_label": "Filter field",
   "simple_search_filters_operator_label": "Filter operator",
-  "simple_search_filters_value_label": "Filter value"
+  "simple_search_filters_value_label": "Filter value",
+
+  "my_dspace_title": "My dspace: {name}",
+  "my_dspace_start_submission": "Start a new submission",
+  "my_dspace_view_accepted_submissions": "View accepted submissions",
+  "my_dspace_view_items_for_editing": "View items to edit",
+  "my_dspace_tasks_title": "Task list",
+  "my_dspace_tasks_description": "Below is the list of tasks assigned to you.",
+  "my_dspace_tasks_column_task": "Tasks",
+  "my_dspace_tasks_column_item": "Item",
+  "my_dspace_tasks_column_submitted_to": "Submitted to",
+  "my_dspace_tasks_column_submitted_by": "Submitted by",
+  "my_dspace_tasks_perform": "Perform task",
+  "my_dspace_editing_tasks_title": "Editing task list",
+  "my_dspace_editing_tasks_description": "Below is the list of editing tasks assigned to you.",
+
+  "my_dspace_claimed_tasks_title": "Priority tasks",
+  "my_dspace_claimed_tasks_description": "Below are the tasks you have chosen to work on.",
+  "my_dspace_tasks_perform_this": "Perform this task",
+  "my_dspace_tasks_unclaim": "Release",
+
+  "my_dspace_tasks_reviewstep": "Review submission",
+  "my_dspace_tasks_editstep": "Check submission",
+  "my_dspace_tasks_finaleditstep": "Final submission editing"
 }

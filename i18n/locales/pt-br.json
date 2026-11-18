@@ -556,5 +556,28 @@
   "simple_search_filters_query_label": "Consulta de busca",
   "simple_search_filters_field_label": "Campo do filtro",
   "simple_search_filters_operator_label": "Operador do filtro",
-  "simple_search_filters_value_label": "Valor do filtro"
+  "simple_search_filters_value_label": "Valor do filtro",
+
+  "my_dspace_title": "Meu espaço: {name}",
+  "my_dspace_start_submission": "Iniciar um novo depósito",
+  "my_dspace_view_accepted_submissions": "Ver depósito(s) aceito(s)",
+  "my_dspace_view_items_for_editing": "Ver itens para edição",
+  "my_dspace_tasks_title": "Conjunto de tarefas",
+  "my_dspace_tasks_description": "Abaixo está o conjunto de tarefas que foram atribuídas a você.",
+  "my_dspace_tasks_column_task": "Tarefas",
+  "my_dspace_tasks_column_item": "Item",
+  "my_dspace_tasks_column_submitted_to": "Submetido a",
+  "my_dspace_tasks_column_submitted_by": "Submetido por",
+  "my_dspace_tasks_perform": "Executar uma tarefa",
+  "my_dspace_editing_tasks_title": "Conjunto de tarefas de edição",
+  "my_dspace_editing_tasks_description": "Abaixo está o conjunto de tarefas de edição que foram atribuídas a você.",
+
+  "my_dspace_claimed_tasks_title": "Tarefas prioritárias",
+  "my_dspace_claimed_tasks_description": "Abaixo estão as tarefas que você escolheu fazer.",
+  "my_dspace_tasks_perform_this": "Executar esta tarefa",
+  "my_dspace_tasks_unclaim": "Voltar",
+
+  "my_dspace_tasks_reviewstep": "Revisar depósito",
+  "my_dspace_tasks_editstep": "Checar depósito",
+  "my_dspace_tasks_finaleditstep": "Edição final de depósito"
 }

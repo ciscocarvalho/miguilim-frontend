@@ -26,7 +26,7 @@ const localePath = useLocalePath();
         />
 
         <span class="max-w-32 truncate">
-          {{appContext.currentUser?.email ?? t('login')}}
+          {{appContext.currentUser?.eperson.email ?? t('login')}}
         </span>
 
         <Icon

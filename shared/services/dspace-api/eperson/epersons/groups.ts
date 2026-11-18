@@ -1,6 +1,6 @@
 import { createError , getCookie } from "h3";
 import type { H3Event } from "h3";
-import type { DSpaceGroup } from "~~/shared/services/dspace-api/shared.types";
+import type { DSpaceGroup } from "~~/shared/services/dspace-api/types";
 import { getAppConfig } from "~~/shared/config";
 import { ACCESS_TOKEN_COOKIE } from "~~/shared/constants";
 

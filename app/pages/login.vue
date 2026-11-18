@@ -106,16 +106,10 @@ async function handleLogin(event: SubmitEvent) {
 
   <ReuseAuthFailAlert v-if="authFailed" />
 
-  <div class="overflow-clip rounded-lg border border-[#dcdcdc]">
-    <div class="bg-[#04132A] px-[15px] py-2.5 text-white">
-      <h1>
-        {{t('login_to_miguilim')}}
-      </h1>
-    </div>
-
+  <ContentPanel :title="t('login_to_miguilim')">
     <div class="mx-auto flex h-full max-w-150 flex-col items-start justify-center gap-5 p-5">
       <TextLink :href="localePath('/register')">
-      {{t('new_user_register')}}
+        {{t('new_user_register')}}
       </TextLink>
 
       <p class="text-[#333]">
@@ -124,5 +118,5 @@ async function handleLogin(event: SubmitEvent) {
 
       <ReuseLoginForm />
     </div>
-  </div>
+  </ContentPanel>
 </template>

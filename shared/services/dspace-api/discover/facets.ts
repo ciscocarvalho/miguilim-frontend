@@ -1,7 +1,8 @@
-import type { DSpaceFacet } from "~~/shared/services/dspace-api/discover/shared.types";
 import { getAppConfig } from "~~/shared/config";
 import { createError } from 'h3';
 import type { H3Event } from 'h3';
+import { tryClientFetch } from "~~/shared/services/dspace-api/utils";
+import type { DSpaceFacet } from "~~/shared/services/dspace-api/types";
 
 export async function getFacet(
 	name: string,
@@ -9,13 +10,14 @@ export async function getFacet(
 	event: H3Event | null,
 ): Promise<DSpaceFacet[]> {
 	if (event === null) {
-		if (import.meta.nitro === true) {
-			throw new Error('getFacet() requires an H3Event when running in Nitro');
-		}
-		return await $fetch('/api/discover/facets', {
-			method: 'POST',
-			body: { name, params },
-		});
+		return await tryClientFetch(
+			'getFacet()',
+			'/api/discover/facets',
+			{
+				method: 'POST',
+				body: { name, params },
+			}
+		);
 	}
 
 	const { backendUrl } = await getAppConfig(event);

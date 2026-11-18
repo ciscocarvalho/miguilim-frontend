@@ -2,9 +2,10 @@ import { createError, deleteCookie, getCookie, setCookie } from "h3";
 import type { H3Event } from "h3";
 import { getAppConfig } from "~~/shared/config";
 import { ACCESS_TOKEN_COOKIE } from "~~/shared/constants";
-import type { DSpaceAuthStatus } from "~~/shared/services/dspace-api/authn.types";
+import type { DSpaceAuthStatus } from "~~/shared/services/dspace-api/types";
+import { tryClientFetch } from "~~/shared/services/dspace-api/utils";
 
-async function getCsrfToken(event: H3Event | null): Promise<string> {
+export async function getCsrfToken(event: H3Event | null): Promise<string> {
   const { backendUrl } = await getAppConfig(event);
   const response = await fetch(`${backendUrl}/api/security/csrf`);
 
@@ -35,14 +36,14 @@ type LoginOpts = {
 
 export async function login({ event, user, password }: LoginOpts): Promise<void> {
   if (event === null) {
-    if (import.meta.nitro === true) {
-      throw new Error('login() requires an H3Event when running in Nitro');
-    }
-
-    return await $fetch("/api/authn/login", {
-      method: 'POST',
-      body: { user, password },
-    });
+    return await tryClientFetch(
+      'login()',
+      "/api/authn/login",
+      {
+        method: 'POST',
+        body: { user, password },
+      }
+    );
   }
 
   const { backendUrl } = await getAppConfig(event);

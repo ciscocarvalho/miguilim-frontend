@@ -158,7 +158,7 @@ async function changeLocale(code: Locale) {
 
             <template #trigger>
               <span class="max-w-full truncate">
-                {{ appContext.currentUser?.email ?? t('login') }}
+                {{ appContext.currentUser?.eperson.email ?? t('login') }}
               </span>
             </template>
 

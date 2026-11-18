@@ -1,7 +1,7 @@
-import type { DSpaceCollection } from "~~/shared/services/dspace-api/collections.types";
 import { getAppConfig } from "~~/shared/config";
 import { createError } from 'h3';
 import type { H3Event } from 'h3';
+import type { DSpaceCollection } from "~~/shared/services/dspace-api/types";
 
 export async function getCollections(event: H3Event | null): Promise<DSpaceCollection[]> {
 	const { backendUrl } = await getAppConfig(event);

@@ -1,8 +1,7 @@
 import { getAuthStatus } from "~~/shared/services/dspace-api/authn";
-import type { DSpaceAuthStatus } from "~~/shared/services/dspace-api/authn.types";
 import { getCollections } from "~~/shared/services/dspace-api/collections";
-import type { DSpaceCollection } from "~~/shared/services/dspace-api/collections.types";
 import { getGroups } from "~~/shared/services/dspace-api/eperson/epersons/groups";
+import type { DSpaceAuthStatus, DSpaceCollection, DSpaceEPerson } from "~~/shared/services/dspace-api/types";
 
 let clientCache: AppContext | undefined;
 
@@ -11,10 +10,8 @@ const APP_CONTEXT_CACHE_KEY = "miguilimAppContextPromise";
 export type AppContext = {
   currentUser?: {
     authStatus: DSpaceAuthStatus;
-    id: string;
-    uuid: string;
-    email: string;
     isAdministrator: boolean;
+    eperson: DSpaceEPerson;
   };
   collections: DSpaceCollection[];
   notable: {
@@ -70,9 +67,7 @@ async function fetchAppContext(): Promise<AppContext> {
         : {
             authStatus,
             isAdministrator,
-            id: eperson.uuid,
-            uuid: eperson.uuid,
-            email: eperson.email,
+            eperson: eperson as DSpaceEPerson,
           },
     collections,
     notable: { collections: { journals, portals } },

@@ -183,6 +183,9 @@ export type DSpaceItem = {
   entityType: string | null;
   type: "item";
   uniqueType: "core.item";
+  _embedded?: {
+    owningCollection?: DSpaceCollection;
+  };
   _links: Record<string, DSpaceLink>;
 };
 

@@ -78,7 +78,7 @@ async function handleLogin(event: SubmitEvent) {
           {{t('email_address')}}
         </span>
 
-        <InputText class="p-2" type="email" name="email" autocomplete="username" required />
+        <InputText class="size-full p-2" type="email" name="email" autocomplete="username" required />
       </label>
       <label class="flex w-full flex-col">
         <span class="font-semibold">
@@ -86,7 +86,7 @@ async function handleLogin(event: SubmitEvent) {
         </span>
 
         <InputText
-          class="p-2"
+          class="size-full p-2"
           type="password"
           name="password"
           autocomplete="current-password"

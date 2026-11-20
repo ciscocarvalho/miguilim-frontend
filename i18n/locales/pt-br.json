@@ -96,20 +96,6 @@
   "biological_sciences": "Ciências biológicas",
   "agricultural_sciences": "Ciências agrárias",
 
-  "registered_at": [
-    {
-      "declarations": [
-        "input date",
-        "local day = date: datetime day=2-digit timeZone=America/Fortaleza",
-        "local month = date: datetime month=short timeZone=America/Fortaleza",
-        "local year = date: datetime year=numeric timeZone=America/Fortaleza"
-      ],
-      "match": {
-        "date=*": "{day} {month} {year}"
-      }
-    }
-  ],
-
   "updated_at": "{date} às {time}",
 
   "login_to_miguilim": "Entrar no Miguilim",

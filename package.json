@@ -25,6 +25,7 @@
     "@nuxtjs/seo": "^5.3.16",
     "@vueuse/core": "^15.0.0",
     "@vueuse/nuxt": "^15.0.0",
+    "csv-stringify": "^6.9.0",
     "embla-carousel": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
     "embla-carousel-vue": "^8.6.0",

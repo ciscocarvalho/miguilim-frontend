@@ -16,7 +16,7 @@ const localePath = useLocalePath();
       class="flex items-center justify-between gap-2 rounded-lg p-2 shadow-[0px_0px_74px_0px_rgba(0,0,0,0.16)]"
     >
       <div class="relative w-full">
-        <InputText type="text" name="query" :placeholder="t('search_placeholder')" class="p-4" />
+        <InputText type="text" name="query" :placeholder="t('search_placeholder')" class="size-full p-4" />
         <NuxtLink
           class="absolute top-1/2 right-4 -translate-y-1/2 text-[#003b7a] underline hover:text-[#00264d] max-sm:hidden"
           :to="localePath('/simple-search')"

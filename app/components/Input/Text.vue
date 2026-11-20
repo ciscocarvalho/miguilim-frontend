@@ -9,6 +9,6 @@
   <input
     v-bind="$attrs"
     v-model="model"
-    :class="cn('h-full w-full rounded-lg border border-solid border-[#E8E8E8]', props.class)"
+    :class="cn('rounded-lg border border-solid border-[#E8E8E8]', props.class)"
   />
 </template>
